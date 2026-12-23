@@ -1,0 +1,41 @@
+config BR2_PACKAGE_LIBCAMERA_RPI
+	bool "libcamera-rpi (Raspberry Pi fork)"
+	depends on BR2_aarch64
+	depends on BR2_INSTALL_LIBSTDCPP
+	depends on BR2_TOOLCHAIN_HAS_THREADS
+	depends on BR2_TOOLCHAIN_GCC_AT_LEAST_10 # C++20
+	depends on !BR2_STATIC_LIBS # gnutls
+	depends on BR2_USE_WCHAR # gnutls
+	depends on BR2_TOOLCHAIN_HEADERS_AT_LEAST_5_3 # clone3()
+	depends on !BR2_PACKAGE_LIBCAMERA # same files: use one or the other
+	select BR2_PACKAGE_GNUTLS
+	select BR2_PACKAGE_LIBYAML
+	select BR2_PACKAGE_LIBPISP
+	help
+	  Raspberry Pi's fork of libcamera, with the rpi/pisp pipeline
+	  for the Raspberry Pi 5.
+
+	  Use it instead of Buildroot's libcamera package: upstream
+	  libcamera expects the mainline kernel's camera receiver (CFE)
+	  layout and finds no camera on the Raspberry Pi kernel.
+
+	  The cam tool is built when libevent is enabled.
+
+	  https://github.com/raspberrypi/libcamera
+
+if BR2_PACKAGE_LIBCAMERA_RPI
+
+config BR2_PACKAGE_LIBCAMERA_RPI_PYTHON
+	bool "python bindings"
+	depends on BR2_PACKAGE_PYTHON3
+	select BR2_PACKAGE_PYTHON_PYBIND
+	help
+	  Python bindings (import libcamera).
+
+endif
+
+comment "libcamera-rpi needs an aarch64 toolchain w/ C++, threads, wchar, dynamic library, gcc >= 10, headers >= 5.3"
+	depends on !BR2_aarch64 || !BR2_INSTALL_LIBSTDCPP || \
+		!BR2_TOOLCHAIN_HAS_THREADS || !BR2_TOOLCHAIN_GCC_AT_LEAST_10 || \
+		BR2_STATIC_LIBS || !BR2_USE_WCHAR || \
+		!BR2_TOOLCHAIN_HEADERS_AT_LEAST_5_3

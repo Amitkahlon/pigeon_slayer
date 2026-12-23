@@ -1,0 +1,7 @@
+# Wi-Fi settings for the Pi. Copy this file to
+#   overlay/etc/wpa_supplicant.conf
+# and fill in your network. That copy is ignored by git (it holds a password).
+network={
+	ssid="YOUR_WIFI_NAME"
+	psk="YOUR_WIFI_PASSWORD"
+}

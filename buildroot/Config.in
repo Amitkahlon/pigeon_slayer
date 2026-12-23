@@ -1,0 +1,4 @@
+menu "Pigeon Slayer packages"
+	source "$BR2_EXTERNAL_PIGEON_SLAYER_PATH/package/libpisp/Config.in"
+	source "$BR2_EXTERNAL_PIGEON_SLAYER_PATH/package/libcamera-rpi/Config.in"
+endmenu

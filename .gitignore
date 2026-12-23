@@ -1,0 +1,17 @@
+# Python caches
+__pycache__/
+*.pyc
+
+# Editor and OS clutter
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Office lock files (created while a .docx/.pptx is open)
+~$*
+.~lock.*
+
+# Wi-Fi password: each person keeps their own copy (see wpa_supplicant.conf.example)
+buildroot/board/rpi5/overlay/etc/wpa_supplicant.conf

@@ -1,0 +1,127 @@
+<mxfile host="app.diagrams.net" modified="2026-12-22T17:42:00.000Z" agent="Gemini" version="24.0.0">
+  <diagram id="pigeon-hw-platform" name="Hardware Platform &amp; Architecture">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="Hardware Platform &amp; Architecture — Raspberry Pi 5" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="25" width="900" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Section Labels -->
+        <mxCell id="lbl-pwr" value="Power &amp; Storage" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="105" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl-periph" value="External Peripherals &amp; Buses" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="105" width="320" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Power & Storage Blocks (Left) -->
+        <mxCell id="pwr-usbc" value="&lt;b&gt;USB-C Power Supply&lt;/b&gt;&lt;br&gt;27W (5V / 5A) Main Power" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=1.5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="65" y="190" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="stor-sd" value="&lt;b&gt;microSD Card&lt;/b&gt;&lt;br&gt;Bootloader, Kernel, DTB,&lt;br&gt;Buildroot RootFS" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="65" y="340" width="230" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="dbg-uart" value="&lt;b&gt;Debug Console (OPT)&lt;/b&gt;&lt;br&gt;USB-to-UART Adapter&lt;br&gt;(Serial Bring-up / minicom)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=1.5;dashed=1;dashPattern=4 4;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="65" y="500" width="230" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Central Platform Container: Raspberry Pi 5 -->
+        <mxCell id="rpi5-container" value="Raspberry Pi 5 — BCM2712 (ARM64 Quad-Core)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;fillColor=#ffffff;strokeColor=#222222;strokeWidth=2;verticalAlign=top;spacingTop=12;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="410" y="100" width="660" height="650" as="geometry" />
+        </mxCell>
+
+        <!-- OS / Software Layer -->
+        <mxCell id="sw-layer" value="Embedded Linux (Buildroot)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#cfe2f3;strokeColor=#6c8ebf;strokeWidth=2;verticalAlign=top;align=center;spacingTop=8;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="440" y="155" width="600" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="sw-apps" value="&lt;b&gt;User Space Applications&lt;/b&gt;&lt;br&gt;Vision / FSM / CLI Tools (libi2c / ioctl)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#eef5fb;strokeColor=#222222;strokeWidth=1.5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="465" y="205" width="255" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="sw-drv" value="&lt;b&gt;Kernel Space &amp;amp; Drivers&lt;/b&gt;&lt;br&gt;Custom cdev (/dev/pigeon_ctrl)&lt;br&gt;unlocked_ioctl + hrtimer failsafe" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="750" y="205" width="265" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Device Tree Layer -->
+        <mxCell id="dt-layer" value="&lt;b&gt;Device Tree &amp;amp; Hardware Description&lt;/b&gt;&lt;br&gt;bcm2712-rpi-5-b.dts / .dtsi / Overlays (.dtb)&lt;br&gt;compatible, pinmux, I2C/CSI-2 enablement" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=1.8;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="440" y="355" width="600" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Hardware Interfaces / Connectors inside Pi 5 -->
+        <mxCell id="if-layer" value="Physical Hardware Interfaces &amp; SoC Buses" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;verticalAlign=top;align=center;spacingTop=8;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="440" y="475" width="600" height="245" as="geometry" />
+        </mxCell>
+        <mxCell id="if-csi" value="&lt;b&gt;CSI-2 Connector&lt;/b&gt;&lt;br&gt;22-pin FPC (0.5mm pitch)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#ffffff;strokeColor=#222222;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="470" y="530" width="250" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="if-i2c" value="&lt;b&gt;I2C Bus (40-pin Header)&lt;/b&gt;&lt;br&gt;SDA / SCL (to HAT)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#ffffff;strokeColor=#222222;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="760" y="530" width="250" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="if-gpio" value="&lt;b&gt;GPIO Header (40-pin)&lt;/b&gt;&lt;br&gt;Digital Control Signal (Relay)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#ffffff;strokeColor=#222222;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="470" y="625" width="250" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="if-net" value="&lt;b&gt;Network Interface (OPT)&lt;/b&gt;&lt;br&gt;Wi-Fi / Ethernet" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#ffffff;strokeColor=#222222;strokeWidth=1.5;dashed=1;dashPattern=4 4;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="760" y="625" width="250" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- External Peripherals (Right) -->
+        <mxCell id="ext-cam" value="&lt;b&gt;Camera Module&lt;/b&gt;&lt;br&gt;Arducam IMX415 / IMX708&lt;br&gt;(22-pin FPC or 22→15 cable)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#222222;strokeWidth=1.5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="190" width="275" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-hat" value="&lt;b&gt;Pan-Tilt HAT (PCA9685)&lt;/b&gt;&lt;br&gt;I2C-to-PWM Controller&lt;br&gt;+ 2× Metal-Gear Servos (MG90S)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#222222;strokeWidth=1.5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="330" width="275" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-relay" value="&lt;b&gt;5V Relay Module&lt;/b&gt;&lt;br&gt;(Electrical Isolation)&lt;br&gt;→ 5V Submersible Water Pump" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#222222;strokeWidth=1.5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="475" width="275" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-srv" value="&lt;b&gt;Remote Server (OPT)&lt;/b&gt;&lt;br&gt;Live Stream / Clips / Logs" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#222222;strokeWidth=1.5;dashed=1;dashPattern=4 4;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="620" width="275" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Edges: Left to Pi 5 -->
+        <mxCell id="e-pwr" value="5V / 5A" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#b85450;exitX=1;exitY=0.5;entryX=0;entryY=0.2;" edge="1" parent="1" source="pwr-usbc" target="rpi5-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-sd" value="SDIO / Boot" style="endArrow=classic;startArrow=classic;html=1;strokeWidth=1.8;exitX=1;exitY=0.5;entryX=0;entryY=0.44;" edge="1" parent="1" source="stor-sd" target="rpi5-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-uart" value="UART (TX/RX/GND)" style="endArrow=classic;startArrow=classic;html=1;strokeWidth=1.5;dashed=1;dashPattern=3 3;exitX=1;exitY=0.5;entryX=0;entryY=0.69;" edge="1" parent="1" source="dbg-uart" target="rpi5-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edges: Internal vertical links -->
+        <mxCell id="e-us-ks" value="ioctl" style="endArrow=classic;html=1;strokeWidth=1.8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="sw-apps" target="sw-drv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-sw-dt" value="of_match / probe" style="endArrow=classic;html=1;strokeWidth=1.6;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="sw-layer" target="dt-layer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-dt-if" value="Configures" style="endArrow=classic;html=1;strokeWidth=1.6;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="dt-layer" target="if-layer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Edges: Pi 5 to Peripherals -->
+        <mxCell id="e-csi" value="CSI-2" style="endArrow=classic;startArrow=none;html=1;strokeWidth=1.8;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ext-cam" target="if-csi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-i2c" value="I2C" style="endArrow=classic;html=1;strokeWidth=1.8;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="if-i2c" target="ext-hat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-gpio" value="GPIO" style="endArrow=classic;html=1;strokeWidth=1.8;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="if-gpio" target="ext-relay">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-net" value="Wi-Fi / TCP (OPT)" style="endArrow=classic;html=1;strokeWidth=1.8;dashed=1;dashPattern=3 3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="if-net" target="ext-srv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Footnote -->
+        <mxCell id="note" value="Note: Supporting wiring (Dupont jumpers, 40-pin stacking header), silicone tubing, and mounting hardware omitted." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=2;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="65" y="790" width="900" height="25" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

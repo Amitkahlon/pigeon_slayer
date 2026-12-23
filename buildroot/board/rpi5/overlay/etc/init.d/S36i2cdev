@@ -1,0 +1,24 @@
+#!/bin/sh
+#
+# Load i2c-dev so /dev/i2c-* exists for user space (i2c-tools, smbus2).
+# It has no hardware alias, so mdev will not load it on its own.
+#
+
+case "$1" in
+  start)
+    printf "Loading i2c-dev... "
+    modprobe i2c-dev && echo "OK" || echo "FAIL"
+    ;;
+  stop)
+    printf "Unloading i2c-dev... "
+    rmmod i2c-dev && echo "OK" || echo "FAIL"
+    ;;
+  restart)
+    "$0" stop
+    "$0" start
+    ;;
+  *)
+    echo "Usage: $0 {start|stop|restart}"
+    exit 1
+    ;;
+esac
