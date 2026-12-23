@@ -27,6 +27,23 @@ MODEL = os.path.join(ROOT, "vision", "models",
                      "object_detection_nanodet_2022nov.onnx")
 
 
+def aim_status(dets, move, args, w, h, aimer, t_ms):
+    """One line: what the aimer is doing and why."""
+    if move:
+        return "AIMING: turn pan %+.1f tilt %+.1f" % move
+    if t_ms < aimer.moved_at + aimer.settle_ms:
+        return "waiting for the camera to stop moving"
+    if not dets:
+        return "no bird"
+    best = max(dets, key=lambda d: d.conf)
+    if best.conf < args.conf:
+        return "bird %.2f too unsure (needs %.2f)" % (best.conf, args.conf)
+    off = max(abs(best.cx - w / 2), abs(best.cy - h / 2))
+    if off <= args.dead_band:
+        return "ON TARGET (bird %.0f px from centre)" % off
+    return "bird %.2f seen, confirming (needs 2 frames in a row)" % best.conf
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dry-run", action="store_true",
@@ -57,6 +74,7 @@ def main():
           % (" - DRY RUN, servos stay still" if args.dry_run else "",
              args.port))
     start, frames, moves = time.monotonic(), 0, 0
+    last_status, last_print = "", 0.0
     try:
         while not args.seconds or time.monotonic() - start < args.seconds:
             f = rig.cam.latest(timeout=2.0)
@@ -74,9 +92,17 @@ def main():
                       " deg -> now pan %.1f tilt %.1f"
                       % (b.cx, b.cy, b.conf, move[0], move[1], pan, tilt),
                       flush=True)
+            status = aim_status(dets, move, args, w, h, aimer, f.t_ms)
+            if status != last_status or time.monotonic() - last_print > 1:
+                if status != last_status:
+                    print(status, flush=True)
+                last_status, last_print = status, time.monotonic()
             pic = annotate(f.image, dets)
             cv2.drawMarker(pic, (w // 2, h // 2), (0, 0, 255),
                            cv2.MARKER_CROSS, 50, 2)
+            for color, thick in (((0, 0, 0), 6), ((0, 255, 255), 2)):
+                cv2.putText(pic, status, (10, h - 20), cv2.FONT_HERSHEY_SIMPLEX,
+                            1.2, color, thick, cv2.LINE_AA)
             ok, jpg = cv2.imencode(".jpg", cv2.resize(pic, (640, 360)),
                                    [cv2.IMWRITE_JPEG_QUALITY, 75])
             if ok:
