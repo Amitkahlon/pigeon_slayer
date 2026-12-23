@@ -6,6 +6,7 @@ Raspberry Pi 5 with an Arducam IMX415 camera on a Waveshare Pan-Tilt HAT.
 |---|---|
 | `pi_rootfs/` | Files for the Pi, laid out like its filesystem (`pi_rootfs/root/pantilt` = `/root/pantilt`) |
 | `pi_rootfs/root/pantilt/` | Pan-tilt driver and control scripts (see its README) |
+| `pi_rootfs/root/vision/` | Bird detection: camera, AI model, live view, messages to the C app (see its README) |
 | `buildroot/` | Buildroot external tree: defconfig, board files, packages (see its README) |
 | `docs/` | Proposal, PDR, diagrams |
 | `deploy.sh` | Copies `pi_rootfs/` to the Pi over SSH |
