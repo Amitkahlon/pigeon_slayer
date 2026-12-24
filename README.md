@@ -7,9 +7,19 @@ Raspberry Pi 5 with an Arducam IMX415 camera on a Waveshare Pan-Tilt HAT.
 | `buildroot/` | Buildroot external tree: defconfig, board files, packages (see its README) |
 | `pi_rootfs/` | Files for the Pi, laid out like its filesystem (`pi_rootfs/root/x` = `/root/x`); copied into the image |
 | `docs/` | Proposal, PDR, diagrams |
+| `deploy.sh` | Copies `pi_rootfs/` to the Pi over SSH |
 
 The Python proof of concept (pan-tilt control, bird detection, aiming) is
 on the `poc` branch.
+
+## Getting code onto the Pi
+
+Quick, while developing (asks for the Pi's password, `root`):
+
+    ./deploy.sh              # copy everything in pi_rootfs/
+    ./deploy.sh --dry-run    # just list what would be copied
+
+It only adds or overwrites files; it never deletes anything on the Pi.
 
 ## Building the SD card image
 
