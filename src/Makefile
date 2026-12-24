@@ -22,7 +22,9 @@ MODULE := driver/pigeon_ctrl.ko
 
 .PHONY: all app driver install clean check-buildroot
 
-all: app driver
+# compile_commands.json files: the exact compile command of each file, for
+# VS Code's clangd code checking (red squiggles, go to definition)
+all: app driver app/compile_commands.json
 
 check-buildroot:
 	@test -x $(CC) || { echo "No cross-compiler at $(CC)"; \
@@ -34,11 +36,17 @@ app: check-buildroot $(APP)
 $(APP): $(wildcard app/*.c) $(wildcard app/*.h)
 	$(CC) $(CFLAGS) -o $@ $(filter %.c,$^)
 
+app/compile_commands.json: $(wildcard app/*.c) Makefile
+	@{ echo '['; sep=; for f in $(abspath $(wildcard app/*.c)); do \
+	    printf '%s{"directory": "%s", "file": "%s", "arguments": ["%s", %s"-c", "%s"]}\n' \
+	        "$$sep" "$(CURDIR)/app" "$$f" "$(CC)" '$(foreach w,$(CFLAGS),"$(w)", )' "$$f"; \
+	    sep=,; done; echo ']'; } > $@
+
 # The kernel module is built by the kernel's own build system (Kbuild),
 # against the same kernel the Pi runs: see driver/Makefile
 driver: check-buildroot
 	$(MAKE) -C $(KERNEL_DIR) M=$(CURDIR)/driver \
-	    ARCH=arm64 CROSS_COMPILE=$(CROSS_COMPILE) modules
+	    ARCH=arm64 CROSS_COMPILE=$(CROSS_COMPILE) modules compile_commands.json
 
 install: all
 	mkdir -p $(INSTALL_DIR)
@@ -46,6 +54,6 @@ install: all
 	@echo "Installed in $(INSTALL_DIR). Now: ../deploy.sh"
 
 clean:
-	rm -f $(APP)
+	rm -f $(APP) app/compile_commands.json driver/compile_commands.json
 	-$(MAKE) -C $(KERNEL_DIR) M=$(CURDIR)/driver \
 	    ARCH=arm64 CROSS_COMPILE=$(CROSS_COMPILE) clean

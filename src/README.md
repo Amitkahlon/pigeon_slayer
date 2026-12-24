@@ -35,3 +35,14 @@ them in `driver/Makefile` (see the comment there).
 
 If `insmod` says `invalid module format`, the Pi runs a different kernel than
 Buildroot built: flash the current image.
+
+## VS Code (clangd)
+
+Run `make` once in `src/`: it also writes `compile_commands.json` in `app/`
+and `driver/` (the exact compile command of each file), which VS Code's
+clangd reads to check the code with the Pi's headers and the kernel's.
+`.vscode/settings.json` (not in git: `.vscode/` is ignored) points clangd at
+the ARM64 compiler with `--query-driver=**/output/host/bin/aarch64-linux-*`, and
+`driver/.clangd` drops a few gcc-only kernel flags clangd does not know.
+New red squiggles after adding a file: run `make` again, then in VS Code
+"clangd: Restart language server" (Ctrl+Shift+P).

@@ -28,3 +28,6 @@ modules.order
 .tmp_versions/
 # installed by "make install"; rebuilt from src/
 pi_rootfs/root/app/
+# made by "make" in src/ for VS Code's clangd, and clangd's index
+compile_commands.json
+.cache/
