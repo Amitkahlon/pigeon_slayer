@@ -22,11 +22,12 @@ KEEP_ON_PI=(
 
 cd "$(dirname "$0")/pi_rootfs"
 
-# List the files to send: regular files and symlinks, minus Python caches
+# List the files to send: regular files and symlinks, minus Python caches,
+# .gitkeep placeholders (they only keep empty folders in git)
 # and the KEEP_ON_PI files. Null-separated, so spaces in names are safe.
 list_files() {
     find . \( -name __pycache__ -prune \) -o \( -type f -o -type l \) \
-        ! -name '*.pyc' -print0 | sort -z |
+        ! -name '*.pyc' ! -name .gitkeep -print0 | sort -z |
     while IFS= read -r -d '' f; do
         for keep in "${KEEP_ON_PI[@]}"; do
             [[ "$f" == "$keep" ]] && continue 2
