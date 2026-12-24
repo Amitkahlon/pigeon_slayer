@@ -8,6 +8,7 @@ Raspberry Pi 5 with an Arducam IMX415 camera on a Waveshare Pan-Tilt HAT.
 | `pi_rootfs/` | Files for the Pi, laid out like its filesystem (`pi_rootfs/root/x` = `/root/x`); copied into the image |
 | `docs/` | Proposal, PDR, diagrams |
 | `deploy.sh` | Copies `pi_rootfs/` to the Pi over SSH |
+| `undeploy.sh` | Deletes from the Pi the files `pi_rootfs/` has |
 
 The Python proof of concept (pan-tilt control, bird detection, aiming) is
 on the `poc` branch.
@@ -20,6 +21,14 @@ Quick, while developing (asks for the Pi's password, `root`):
     ./deploy.sh --dry-run    # just list what would be copied
 
 It only adds or overwrites files; it never deletes anything on the Pi.
+
+To remove them again (asks first):
+
+    ./undeploy.sh            # delete on the Pi every file that is in pi_rootfs/
+    ./undeploy.sh --dry-run  # just list what would be deleted
+
+Folders left empty are removed too (never top-level ones like `/root`);
+other files on the Pi are not touched.
 
 ## Building the SD card image
 
