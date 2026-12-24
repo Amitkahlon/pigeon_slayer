@@ -4,6 +4,7 @@ Raspberry Pi 5 with an Arducam IMX415 camera on a Waveshare Pan-Tilt HAT.
 
 | Folder | What it is |
 |---|---|
+| `src/` | C source: the control app and the `pigeon_ctrl` kernel module (see its README) |
 | `buildroot/` | Buildroot external tree: defconfig, board files, packages (see its README) |
 | `pi_rootfs/` | Files for the Pi, laid out like its filesystem (`pi_rootfs/root/x` = `/root/x`); copied into the image |
 | `docs/` | Proposal, PDR, diagrams |
