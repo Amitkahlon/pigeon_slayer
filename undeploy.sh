@@ -12,7 +12,7 @@
 # not removed on the Pi. Nothing else on the Pi is touched.
 set -euo pipefail
 
-PI="${PI:-root@10.10.0.17}"
+PI="${PI:-root@10.52.67.79}"
 
 # Same as in deploy.sh: files the Pi writes itself are left alone
 KEEP_ON_PI=(

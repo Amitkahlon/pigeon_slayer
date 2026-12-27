@@ -13,7 +13,7 @@
 # KEEP_ON_PI) are skipped, so a deploy doesn't overwrite them.
 set -euo pipefail
 
-PI="${PI:-root@10.10.0.17}"
+PI="${PI:-root@10.52.67.79}"
 
 # Files the Pi writes itself: the calibration saved by manual_pantilt_control.py
 KEEP_ON_PI=(
