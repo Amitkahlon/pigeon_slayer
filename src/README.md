@@ -14,9 +14,21 @@
 On the Pi:
 
     cd /root/app
-    ./pigeon_app                # run the app
+    ./pigeon_app pan 90         # turn the pan servo to 90 degrees
+    ./pigeon_app pan off        # let it go limp
 
 `make clean` removes everything `make` built. Built files are not in git.
+
+## Servo directions
+
+Checked on the real pan-tilt, right and left as the camera sees them:
+
+| Servo | Channel | Smaller angle | Bigger angle | Safe range |
+|---|---|---|---|---|
+| Pan | 1 | right | left | 19 to 169 |
+| Tilt | 0 | up | down | 63.8 to 123.8 |
+
+The safe ranges are set in `app/servo.c`; angles outside them are refused.
 
 ## Cross-compiling
 
