@@ -1,5 +1,11 @@
+/* 
+    This is an hello world check camera.
+    its starts a stream of photos and save it on the pi when you press enter.
+ */
+
 #include <fcntl.h>
 #include <linux/videodev2.h>
+#include <poll.h>
 #include <stdio.h>
 #include <sys/ioctl.h>
 #include <sys/mman.h>
@@ -135,6 +141,7 @@ int queue_buff(int fd, int index) {
   return 0;
 }
 
+/*takes the next finished pictrue and returns its buffer index*/
 int take_buff(int fd) {
   struct v4l2_buffer buf = {0};
   buf.type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
@@ -197,24 +204,30 @@ int main(int argc, char **argv) {
     return -1;
   }
 
-  while (getchar() != 'q') {
-    for (int i = 0; i < buff_count; i++) {
-      int old = take_buff(fd);
-      if (old == -1) {
-        break;
-      }
-      queue_buff(fd, old);
-    }
+  int count = 0;
 
+  struct pollfd keyboard = {.fd = 0, .events = POLLIN};
+
+  while (1) {
     int buff_index = take_buff(fd);
     if (buff_index == -1) {
       perror("failed on take_buff");
       break;
     }
 
-    proccess_image(buffers[buff_index], 10591744);
+    if (poll(&keyboard, 1, 0) > 0) {
+      char key;
+      if (read(0, &key, 1) == 1 && key == '\n') {
+        proccess_image(buffers[buff_index], 10591744);
+        printf("saved picture %d\n", count);
+      }
+    }
+    // proccess_image(buffers[buff_index], 10591744);
 
     queue_buff(fd, buff_index);
+
+    count++;
+    printf("picture: %d, tray %d \n", count, buff_index);
   }
 
   close(fd);
