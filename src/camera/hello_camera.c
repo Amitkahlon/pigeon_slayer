@@ -79,15 +79,46 @@ void *map_buffer(int fd, int index) {
   return start;
 }
 
+// Remove the sensor's black level (12), make the colour brighter, stop at 255
+int brighten(int value, int times) {
+  value = (value - 12) * times;
+  if (value < 0)
+    return 0;
+  if (value > 255)
+    return 255;
+  return value;
+}
+
 void proccess_image(void *image_buff, int size) {
-    FILE *f = fopen("/root/photos/image", "wb");
-    fwrite(image_buff, 1, size, f);
-    fclose(f);
-    
+  unsigned char *data = image_buff;
 
+  FILE *f = fopen("/root/photos/image.ppm", "wb");
+  if (f == NULL) {
+    perror("Could not open the photo file");
+    return;
+  }
+  fprintf(f, "P6\n1932 1096\n255\n");
 
+  // Every 2x2 block of the sensor becomes one pixel:  G B
+  //                                                   R G
+  for (int y = 0; y < 2192; y += 2) {
+    unsigned char *row1 = data + y * 4832;
+    unsigned char *row2 = row1 + 4832;
 
+    for (int x = 0; x < 3864; x += 2) {
+      int i = (x / 4) * 5 + x % 4; // 4 pixels are packed into 5 bytes
 
+      int green = row1[i];
+      int blue = row1[i + 1];
+      int red = row2[i];
+
+      fputc(brighten(red, 14), f);
+      fputc(brighten(green, 8), f);
+      fputc(brighten(blue, 18), f);
+    }
+  }
+
+  fclose(f);
 }
 
 int queue_buff(int fd, int index) {
@@ -161,18 +192,24 @@ int main(int argc, char **argv) {
     }
   }
 
-
   if (start_stream(fd) == -1) {
     close(fd);
     return -1;
   }
 
-
   while (getchar() != 'q') {
-    int buff_index = take_buff(fd);
-    if(buff_index == -1 ){
-        perror("failed on take_buff");
+    for (int i = 0; i < buff_count; i++) {
+      int old = take_buff(fd);
+      if (old == -1) {
         break;
+      }
+      queue_buff(fd, old);
+    }
+
+    int buff_index = take_buff(fd);
+    if (buff_index == -1) {
+      perror("failed on take_buff");
+      break;
     }
 
     proccess_image(buffers[buff_index], 10591744);

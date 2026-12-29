@@ -1,7 +1,9 @@
-# Build the Pigeon Slayer app for the Pi, and put it in pi_rootfs/.
+# Build the Pigeon Slayer programs for the Pi, and put them in pi_rootfs/.
+# Every folder with .c files, at any depth, becomes one program named
+# pigeon_<folder>: app/*.c -> app/pigeon_app, camera/*.c -> camera/pigeon_camera
 #
-#   make            build the app (for the Pi, ARM64)
-#   make install    copy it to pi_rootfs/root/app/ (then ./deploy.sh)
+#   make            build them (for the Pi, ARM64)
+#   make install    copy them to pi_rootfs/root/app/ (then ./deploy.sh)
 #   make clean      remove what make built
 #
 # The Pi is ARM64, the PC is x86: everything is built with the compiler
@@ -16,23 +18,26 @@ INSTALL_DIR   := $(abspath $(CURDIR)/../pi_rootfs/root/app)
 
 CFLAGS ?= -O2 -Wall -Wextra
 
-APP := app/pigeon_app
+# All folders that have .c files, and the program each one makes
+DIRS     := $(sort $(patsubst ./%/,%,$(dir $(shell find . -mindepth 2 -name '*.c'))))
+PROGRAMS := $(foreach d,$(DIRS),$(d)/pigeon_$(notdir $(d)))
 
-.PHONY: all app install clean check-buildroot
+.PHONY: all install clean check-buildroot
 
 # compile_commands.json: the exact compile command of each file, for
 # VS Code's clangd code checking (red squiggles, go to definition)
-all: app app/compile_commands.json
+all: $(PROGRAMS) app/compile_commands.json
 
 check-buildroot:
 	@test -x $(CC) || { echo "No cross-compiler at $(CC)"; \
 	    echo "Build Buildroot first, or set BR_OUTPUT=..."; exit 1; }
 
-app: check-buildroot $(APP)
-
-# The app: every .c file in app/ is compiled into one program
-$(APP): $(wildcard app/*.c) $(wildcard app/*.h)
-	$(CC) $(CFLAGS) -o $@ $(filter %.c,$^)
+# The rule for one folder ($(1)): all its .c files are compiled into one program
+define program_rule
+$(1)/pigeon_$(notdir $(1)): $(wildcard $(1)/*.c $(1)/*.h) | check-buildroot
+	$$(CC) $$(CFLAGS) -o $$@ $$(filter %.c,$$^)
+endef
+$(foreach d,$(DIRS),$(eval $(call program_rule,$(d))))
 
 app/compile_commands.json: $(wildcard app/*.c) Makefile
 	@{ echo '['; sep=; for f in $(abspath $(wildcard app/*.c)); do \
@@ -42,8 +47,8 @@ app/compile_commands.json: $(wildcard app/*.c) Makefile
 
 install: all
 	mkdir -p $(INSTALL_DIR)
-	cp $(APP) $(INSTALL_DIR)/
+	cp $(PROGRAMS) $(INSTALL_DIR)/
 	@echo "Installed in $(INSTALL_DIR). Now: ../deploy.sh"
 
 clean:
-	rm -f $(APP) app/compile_commands.json
+	rm -f $(PROGRAMS) app/compile_commands.json
