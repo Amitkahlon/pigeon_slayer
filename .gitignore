@@ -25,6 +25,7 @@ buildroot/board/rpi5/overlay/etc/wpa_supplicant.conf
 
 # Compiled object files
 *.o
+*.a
 # installed by "make install"; rebuilt from src/
 pi_rootfs/root/app/
 # made by "make" in src/ for VS Code's clangd, and clangd's index
