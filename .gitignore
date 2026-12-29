@@ -1,3 +1,10 @@
+# Compiled programs: every file under src/ without an extension, in any
+# folder, except Makefiles. (Keep this first: later lines add to it.)
+src/**/*
+!src/**/*/
+!src/**/*.*
+!src/**/Makefile
+
 # Python caches
 __pycache__/
 *.pyc
@@ -16,8 +23,7 @@ __pycache__/
 # Wi-Fi password: each person keeps their own copy (see wpa_supplicant.conf.example)
 buildroot/board/rpi5/overlay/etc/wpa_supplicant.conf
 
-# Build output of src/ (make): compiled programs
-src/app/pigeon_app
+# Compiled object files
 *.o
 # installed by "make install"; rebuilt from src/
 pi_rootfs/root/app/
