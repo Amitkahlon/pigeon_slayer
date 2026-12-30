@@ -1,14 +1,17 @@
 #include "camera.h"
+#include "light.h"
 
 #include <fcntl.h>
 #include <linux/videodev2.h>
 #include <stdio.h>
+#include <string.h>
 #include <sys/ioctl.h>
 #include <sys/mman.h>
 #include <unistd.h>
 
 #define DEV_FILE "/dev/video0"
 #define BUF_COUNT 4
+#define PICTURE_SIZE 10591744 // bytes in one raw picture
 
 // The open camera, its buffers, and the one we are using now
 static int fd = -1;
@@ -86,45 +89,17 @@ void *map_buffer(int fd, int index) {
   return start;
 }
 
-// Remove the sensor's black level (12), make the colour brighter, stop at 255
-int brighten(int value, int times) {
-  value = (value - 12) * times;
-  if (value < 0)
-    return 0;
-  if (value > 255)
-    return 255;
-  return value;
-}
-
 void camera_save(void *image_buff, int size) {
-  unsigned char *data = image_buff;
+  static unsigned char rgb[PICTURE_WIDTH * PICTURE_HEIGHT * 3];
+  make_picture(image_buff, rgb);
 
   FILE *f = fopen("/root/photos/image.ppm", "wb");
   if (f == NULL) {
     perror("Could not open the photo file");
     return;
   }
-  fprintf(f, "P6\n1932 1096\n255\n");
-
-  // Every 2x2 block of the sensor becomes one pixel:  G B
-  //                                                   R G
-  for (int y = 0; y < 2192; y += 2) {
-    unsigned char *row1 = data + y * 4832;
-    unsigned char *row2 = row1 + 4832;
-
-    for (int x = 0; x < 3864; x += 2) {
-      int i = (x / 4) * 5 + x % 4; // 4 pixels are packed into 5 bytes
-
-      int green = row1[i];
-      int blue = row1[i + 1];
-      int red = row2[i];
-
-      fputc(brighten(red, 14), f);
-      fputc(brighten(green, 8), f);
-      fputc(brighten(blue, 18), f);
-    }
-  }
-
+  fprintf(f, "P6\n%d %d\n255\n", PICTURE_WIDTH, PICTURE_HEIGHT);
+  fwrite(rgb, 1, sizeof(rgb), f);
   fclose(f);
 }
 
@@ -214,7 +189,11 @@ void *camera_take(void) {
     return NULL;
   }
 
-  return buffers[buff_index];
+  // Reading straight from a tray is very slow (its memory is not cached), so
+  // copy the picture to normal memory once, and work on the copy
+  static unsigned char picture[PICTURE_SIZE];
+  memcpy(picture, buffers[buff_index], PICTURE_SIZE);
+  return picture;
 }
 
 int camera_give_back(void) { return queue_buff(fd, buff_index); }

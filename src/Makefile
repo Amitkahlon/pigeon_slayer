@@ -40,6 +40,7 @@ LIB := lib/libpigeon.a
 
 # Code a folder uses from another folder: USES_<folder> := other/file.o
 USES_servo := app/servo.o
+USES_camera := app/servo.o
 
 .PHONY: all install clean check-buildroot
 

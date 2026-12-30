@@ -22,10 +22,17 @@ int set_exposure(int value);
 /* Makes the exposure a bit better. Call it once for every picture. */
 void auto_exposure(const void *image_buff);
 
-/* Finds the multipliers that give a picture natural colours, and
- * fix_color() uses one of them on one raw value. Returns 0 to 255. */
+/* Finds the multipliers that give a picture natural colours. */
 struct colors find_colors(const void *image_buff);
-int fix_color(int value, float times);
+
+/* The size of a finished picture */
+#define PICTURE_WIDTH 1932
+#define PICTURE_HEIGHT 1096
+
+/* Turns a raw picture into a finished one: natural and stronger colours, good
+ * brightness, sharper edges. rgb gets 3 bytes for every pixel (red, green,
+ * blue), so it needs room for PICTURE_WIDTH * PICTURE_HEIGHT * 3 bytes. */
+void make_picture(const void *image_buff, unsigned char *rgb);
 
 #ifdef __cplusplus
 }
