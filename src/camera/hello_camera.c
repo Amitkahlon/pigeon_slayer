@@ -3,6 +3,7 @@
     its starts a stream of photos and save it on the pi when you press enter.
  */
 
+#include "../lib/bird.h"
 #include "../lib/camera.h"
 
 #include <poll.h>
@@ -10,6 +11,11 @@
 #include <unistd.h>
 
 int main(int argc, char **argv) {
+
+  if (bird_init("/root/models/yolo26s.onnx") == -1) {
+    return -1;
+  }
+
   if (camera_open() == -1) {
     return -1;
   }
@@ -30,6 +36,11 @@ int main(int argc, char **argv) {
         camera_save(picture, 10591744);
         printf("saved picture %d\n", count);
       }
+    }
+
+    int x, y;
+    if (find_bird(picture, &x, &y) == 1) {
+      printf("bird at %d, %d\n", x, y);
     }
 
     camera_give_back();

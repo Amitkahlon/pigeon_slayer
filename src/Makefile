@@ -23,7 +23,8 @@ CFLAGS ?= -O2 -Wall -Wextra
 
 # OpenCV is a C++ library: only the .cpp files use it
 CXXFLAGS ?= $(CFLAGS) -I$(BR_OUTPUT)/staging/usr/include/opencv4
-CXXLIBS  := -lopencv_dnn -lopencv_imgproc -lopencv_core
+# --as-needed: a program that doesn't use OpenCV doesn't depend on it
+CXXLIBS  := -Wl,--as-needed -lopencv_dnn -lopencv_imgproc -lopencv_core
 
 # All source files, the folders they are in, and the program each folder makes
 SOURCES  := $(patsubst ./%,%,$(shell find . -mindepth 2 \( -name '*.c' -o -name '*.cpp' \)))
@@ -60,10 +61,10 @@ $(LIB): $(filter lib/%,$(OBJECTS))
 	$(AR) rcs $@ $^
 
 # Step 2: the .o files of one folder ($(1)) are linked into one program,
-# with OpenCV if the folder has .cpp files
+# together with the shared code and OpenCV
 define program_rule
 $(1)/pigeon_$(notdir $(1)): $(filter $(1)/%,$(foreach o,$(OBJECTS),$(if $(filter $(1)/,$(dir $(o))),$(o)))) $(USES_$(notdir $(1))) $(LIB)
-	$(if $(wildcard $(1)/*.cpp),$(CXX) -o $$@ $$^ $(CXXLIBS),$(CC) -o $$@ $$^)
+	$(CXX) -o $$@ $$^ $(CXXLIBS)
 endef
 $(foreach d,$(filter-out lib,$(DIRS)),$(eval $(call program_rule,$(d))))
 
