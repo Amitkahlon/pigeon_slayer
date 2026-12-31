@@ -24,7 +24,7 @@ CFLAGS ?= -O2 -Wall -Wextra
 # OpenCV is a C++ library: only the .cpp files use it
 CXXFLAGS ?= $(CFLAGS) -I$(BR_OUTPUT)/staging/usr/include/opencv4
 # --as-needed: a program that doesn't use OpenCV doesn't depend on it
-CXXLIBS  := -Wl,--as-needed -lopencv_dnn -lopencv_imgproc -lopencv_core
+CXXLIBS  := -Wl,--as-needed -lopencv_dnn -lopencv_imgproc -lopencv_core -lperiphery
 
 # All source files, the folders they are in, and the program each folder makes
 SOURCES  := $(patsubst ./%,%,$(shell find . -mindepth 2 \( -name '*.c' -o -name '*.cpp' \)))

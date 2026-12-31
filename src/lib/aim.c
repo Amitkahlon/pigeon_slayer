@@ -5,7 +5,7 @@
 #define MIDDLE_X 966
 #define MIDDLE_Y 548
 
-#define DEGREES_PER_PIXEL 0.02 // how much to turn for every pixel
+#define DEGREES_PER_PIXEL 0.05 // how much to turn for every pixel
 #define CLOSE_ENOUGH 40        // pixels: don't move for less than this
 
 static double pan_angle = 90;
