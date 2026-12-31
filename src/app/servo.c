@@ -12,8 +12,8 @@
 #define PULSE_MAX_NS 2500000L       /* 2.5 ms = 180 degrees */
 
 /* Safe angles measured on the real HAT (poc branch, pantilt_config.json) */
-struct servo pan  = { .name = "pan",  .channel = 1, .min = 19.0, .max = 169.0 }; 
-struct servo tilt = { .name = "tilt", .channel = 0, .min = 63.8, .max = 123.8 };
+struct servo pan  = { .name = "pan",  .channel = 1, .min = 1, .max = 175 }; 
+struct servo tilt = { .name = "tilt", .channel = 0, .min = 23, .max = 135 };
 
 /* Same as: echo value > dir/file */
 static int write_number(const char *dir, const char *file, long value)
