@@ -44,3 +44,19 @@ int aim(int x, int y) {
   }
   return moved;
 }
+
+void aim_pan_step(double degrees) { turn(&pan, &pan_angle, degrees); }
+
+void aim_tilt_middle(void) {
+  if (tilt_angle != 90)
+    turn(&tilt, &tilt_angle, 90 - tilt_angle);
+}
+
+double aim_pan_angle() {
+  return pan_angle;
+}
+
+
+double aim_tilt_angle() {
+  return tilt_angle;
+}

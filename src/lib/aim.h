@@ -10,4 +10,15 @@ int aim_init(void);
  * with every new position. Returns 1 if it moved, 0 if it is already there. */
 int aim(int x, int y);
 
+
+/* Turns pan by this many degrees, and remembers the new angle */
+void aim_pan_step(double degrees);
+
+/* Turns tilt back to 90 degrees, if it isn't there already */
+void aim_tilt_middle(void);
+
+/* The angles we last sent the servos to */
+double aim_pan_angle();
+double aim_tilt_angle();
+
 #endif

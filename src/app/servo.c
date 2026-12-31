@@ -68,7 +68,7 @@ int servo_set_angle(struct servo *s, double angle)
         fprintf(stderr, "%s: bad pulse of %ld ns, not sent\n", s->name, duty);
         return -1;
     }
-    printf("%s: %.1f degrees = %ld ns\n", s->name, angle, duty);
+    // printf("%s: %.1f degrees = %ld ns\n", s->name, angle, duty);
 
     if (write_number(s->dir, "duty_cycle", duty) != 0)
         return -1;

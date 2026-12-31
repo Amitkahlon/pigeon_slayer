@@ -19,6 +19,7 @@
 
 #define PICTURE_SIZE 10591744
 #define ON_TARGET_ROUNDS 75
+#define SEARCH_STEP 0.22 // degrees per round of the loop, 50 rounds per second
 
 struct answer {
   int found;
@@ -131,13 +132,32 @@ int main(int argc, char **argv) {
   double moved_at = 0; // when we last turned
   double pump_until = 0;
 
+  double step = SEARCH_STEP;       // how far to turn in every round of a search
+  double last_seen = now(); // when we last saw the duck
+
   while (1) {
     pthread_mutex_lock(&answer_lock);
     struct answer ans = newest_answer;
     pthread_mutex_unlock(&answer_lock);
 
-    if (ans.found != 1) {
+    if (ans.found == 1) {
+      last_seen = now();
+    } else {
       on_target_count = 0;
+    }
+
+    // no duck for 2 seconds, and not spraying: look around
+    if (now() - last_seen > 2 && pump_until == 0) {
+      aim_tilt_middle();
+      aim_pan_step(step);
+      moved_at = now();
+
+      if (aim_pan_angle() > 170) {
+        step = -SEARCH_STEP;
+      }
+      if (aim_pan_angle() < 10) {
+        step = SEARCH_STEP;
+      }
     }
 
     // only use pictures taken after the last turn was finished
@@ -149,6 +169,7 @@ int main(int argc, char **argv) {
       }
 
       if (aim(ans.x, ans.y) == 1) {
+        printf("aiming\n");
         on_target_count = 0;
         pump_until = 0;
         pump_off();
